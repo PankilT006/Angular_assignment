@@ -1,0 +1,47 @@
+<div class="container">
+
+  <div class="left">
+    <h2 class="logo">H<span class="text-primary">o</span>meCare</h2>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form #f="ngForm" (ngSubmit)="getOtp()">
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Name"
+        [(ngModel)]="user.name"
+        required>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        [(ngModel)]="user.email"
+        required>
+
+      <button type="submit" [disabled]="f.invalid">
+        Get OTP
+      </button>
+
+      <p class="terms">
+        By Clicking on Sign In, I accept the
+        <a href="#">Terms & Condition</a> &
+        <a href="#">Privacy Policy</a>
+      </p>
+
+      <div class="divider">OR</div>
+
+      <p class="partner">
+        Are you a Service Partner?
+        <a href="#">Join Now</a>
+      </p>
+
+    </form>
+  </div>
+
+  <div class="right" *ngIf="show">
+    <img src="assets/images/img1.jpg" alt="load" height="100%">
+  </div>
+
+</div>
